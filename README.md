@@ -31,3 +31,7 @@ module.exports = [
 ```
 
 Version 1.x of this package uses the legacy `.eslintrc` format and works with ESLint 6 to 8.
+
+## Releasing
+
+Releases are automated with [release-please](https://github.com/googleapis/release-please). Use [conventional commits](https://www.conventionalcommits.org/) (`fix:`, `feat:`, `feat!:` for breaking changes). Each push to `master` updates a release PR with the next version and changelog. Merging it tags the release and publishes to npm from GitHub Actions through npm trusted publishing, with provenance.
