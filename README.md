@@ -1,24 +1,33 @@
 # eslint-config
 Personal eslint config
 
+Requires ESLint 9 or 10 (flat config), Prettier 3 and Node.js 20.19+.
+
 ## Installation and usage
 
 ```bash
-npm install --save-dev @iwharris/eslint-config
+npm install --save-dev @iwharris/eslint-config eslint prettier typescript
 ```
 
-Use the following statement in `.eslintrc`:
+Create `eslint.config.js`:
 
-```json
-{
-    "extends": "@iwharris/eslint-config"
-}
+```js
+module.exports = require("@iwharris/eslint-config");
 ```
 
-Or, in `package.json`:
+Or extend it with your own settings:
 
-```json
-"eslintConfig": {
-    "extends": "@iwharris/eslint-config"
-}
+```js
+const iwharris = require("@iwharris/eslint-config");
+
+module.exports = [
+    ...iwharris,
+    {
+        rules: {
+            // overrides
+        },
+    },
+];
 ```
+
+Version 1.x of this package uses the legacy `.eslintrc` format and works with ESLint 6 to 8.

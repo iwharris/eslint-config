@@ -1,33 +1,30 @@
-import { Linter } from "eslint";
+import type { Linter } from "eslint";
+import globals from "globals";
+import tseslint from "typescript-eslint";
+import prettierRecommended from "eslint-plugin-prettier/recommended";
 
-type Config = Linter.Config;
-
-const eslintConfig: Config = {
-  parser: "@typescript-eslint/parser",
-  plugins: ["@typescript-eslint", "prettier"],
-  env: {
-    node: true,
-    commonjs: true,
-    es6: true,
+const eslintConfig: Linter.Config[] = [
+  ...(tseslint.configs.recommended as Linter.Config[]),
+  prettierRecommended as Linter.Config,
+  {
+    languageOptions: {
+      ecmaVersion: 2019,
+      sourceType: "module",
+      globals: {
+        ...globals.node,
+        ...globals.commonjs,
+        ...globals.es2015,
+      },
+    },
+    rules: {
+      "prettier/prettier": "warn",
+      "no-unused-vars": "error",
+      "@typescript-eslint/explicit-function-return-type": 0,
+      "@typescript-eslint/no-explicit-any": 0,
+      "@typescript-eslint/no-use-before-define": 0,
+      "@typescript-eslint/no-inferrable-types": 0,
+    },
   },
-  extends: [
-    "plugin:prettier/recommended",
-    "plugin:@typescript-eslint/eslint-recommended",
-    "plugin:@typescript-eslint/recommended",
-  ],
-  parserOptions: {
-    ecmaVersion: 2019,
-    sourceType: "module",
-  },
-  rules: {
-    "prettier/prettier": "warn",
-    "no-unused-vars": "error",
-    "@typescript-eslint/explicit-function-return-type": 0,
-    "@typescript-eslint/no-explicit-any": 0,
-    "@typescript-eslint/camelcase": 0,
-    "@typescript-eslint/no-use-before-define": 0,
-    "@typescript-eslint/no-inferrable-types": 0,
-  },
-};
+];
 
 export = eslintConfig;
