@@ -24,7 +24,7 @@
   "homepage": "https://github.com/iwharris/eslint-config#readme",
   "devDependencies": {
     "@types/eslint": "^8.4.10",
-    "eslint": "^8.29.0",
+    "eslint": "^10.17.0",
     "typescript": "^4.9.3"
   },
   "peerDependencies": {
@@ -32,8 +32,8 @@
     "eslint-plugin-prettier": "^4.2.1"
   },
   "dependencies": {
-    "@typescript-eslint/eslint-plugin": "^5.45.0",
-    "@typescript-eslint/parser": "^5.45.0",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
     "eslint-config-prettier": "^6.7.0"
   }
 }
